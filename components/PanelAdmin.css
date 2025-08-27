@@ -152,7 +152,7 @@
 
 .primary-btn {
   padding: 0.75rem 1.25rem;
-  background-color: rgba(15, 15, 30, 0.85);
+  background-color:#0f172a;
   color: white;
   border: none;
   border-radius: var(--border-radius);
@@ -402,7 +402,7 @@
 }
 
 .logout-btn {
-  background-color: rgba(15, 15, 30, 0.85);
+  background-color:#0f172a;
   color: white;
   border: none;
   padding: 0.6rem 1.25rem;
@@ -485,7 +485,8 @@
 }
 
 .email-form {
-  padding: 0.8rem;
+  margin-right: 20px;
+  padding: 20px;
 }
 
 .form-group {
@@ -506,7 +507,7 @@
   padding: 0.5rem 0.6rem;
   border: 1px solid #e2e8f0;
   border-radius: 4px;
-  font-size: 0.9em;
+  font-size: 1em;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -552,14 +553,14 @@
 }
 
 .send-button {
-  background-color: #10b981;
+  background-color: rgba(15, 15, 30, 0.85);
   color: white;
-  border: 1px solid #10b981;
+  border: 1px solid #ffffff;
 }
 
 .send-button:not(:disabled):hover {
-  background-color: #0d9c6e;
-  border-color: #0d9c6e;
+  background-color: rgba(15, 15, 30, 0.85);
+  border-color: #ffffff;
 }
 
 .send-button:disabled {
