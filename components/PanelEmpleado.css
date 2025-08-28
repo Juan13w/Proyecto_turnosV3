@@ -105,7 +105,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0) 0%, rgba(28, 28, 28, 0.9) 100%);
+  background: linear-gradient(41deg, rgba(0, 0, 0, 0) 0%,rgb(71 71 71 / 90%) 100%);
   z-index: 1;
 }
 

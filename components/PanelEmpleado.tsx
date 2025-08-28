@@ -91,7 +91,7 @@ const PanelEmpleado: React.FC<PanelEmpleadoProps> = ({ user, onLogout }) => {
       entrada: { inicio: "06:00", fin: "08:30" },
       break1_salida: { inicio: "09:00", fin: "10:30" },
       break1_entrada: { inicio: "10:30", fin: "11:30" },
-      almuerzo_salida: { inicio: "10:00", fin: "13:00" },
+      almuerzo_salida: { inicio: "12:00", fin: "13:00" },
       almuerzo_entrada: { inicio: "13:00", fin: "14:30" },
       break2_salida: { inicio: "14:30", fin: "15:30" },
       break2_entrada: { inicio: "15:30", fin: "16:30" },
