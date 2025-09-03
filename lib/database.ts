@@ -33,28 +33,16 @@ export async function sql(strings: TemplateStringsArray, ...values: any[]) {
 
 export { pool }
 
-// Tipos TypeScript para la base de datos empresa_db - Estructura exacta original
-export interface Turno {
-  Id_turno_PK: number
-  Hora_Entrada: string
-  Hora_Salida_break: string
-  Hora_Entrada_break: string
-  Hora_Salida_almuerzo: string
-  Hora_Entrada_almuerzo: string
-  Hora_Salida: string
-}
-
+// Tipos TypeScript para la base de datos empresa_db
 export interface Sede {
   Id_sede_PK: number
   Nombre: string
   Direccion_IP: string
-  Turno_id: number
 }
 
 export interface Empleado {
   empleado_id: number
   Correo_emp: string
-  Turno_id: number
 }
 
 export interface RegistroHorario {

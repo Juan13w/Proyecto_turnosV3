@@ -36,11 +36,10 @@ export async function POST(request: NextRequest) {
       })
     }
 
-    // Si no es admin, buscar empleado con su turno
+    // Si no es admin, buscar empleado
     const empleado = await sql`
-      SELECT e.*, t.* 
+      SELECT * 
       FROM empleado e
-      LEFT JOIN turno t ON e.Turno_id = t.Turno_id
       WHERE e.Correo_emp = ${email}`
 
     if (empleado.length === 0) {
@@ -251,12 +250,7 @@ export async function POST(request: NextRequest) {
     const userData = {
       id: empleado[0].empleado_id,
       email: empleado[0].Correo_emp,
-      isAdmin: false,
-      turno: empleado[0].Turno_id ? {
-        id: empleado[0].Turno_id,
-        hora_entrada: empleado[0].Hora_entrada || null,
-        hora_salida: empleado[0].Hora_salida || null
-      } : null
+      isAdmin: false
     }
 
     console.log("DEBUG userData enviado:", userData);

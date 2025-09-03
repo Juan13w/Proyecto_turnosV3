@@ -48,8 +48,7 @@ INSERT INTO `administrador` (`admin_id`, `Correo`, `Clave`) VALUES
 
 CREATE TABLE `empleado` (
   `empleado_id` int(11) NOT NULL,
-  `Correo_emp` varchar(255) NOT NULL,
-  `Turno_id` int(11) DEFAULT NULL
+  `Correo_emp` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -107,37 +106,6 @@ CREATE TABLE `info_sesion` (
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `turno`
---
-
-CREATE TABLE `turno` (
-  `Turno_id` int(11) NOT NULL,
-  `Hora_Entrada` time DEFAULT NULL,
-  `Hora_Salida_break` time DEFAULT NULL,
-  `Hora_Entrada_break` time DEFAULT NULL,
-  `Hora_Salida_almuerzo` time DEFAULT NULL,
-  `Hora_Entrada_almuerzo` time DEFAULT NULL,
-  `Hora_Salida_break2` time DEFAULT NULL,
-  `Hora_Entrada_break2` time DEFAULT NULL,
-  `Hora_Salida` time DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `turno`
---
-
-INSERT INTO `turno` (`Turno_id`, `Hora_Entrada`, `Hora_Salida_break`, `Hora_Entrada_break`, `Hora_Salida_almuerzo`, `Hora_Entrada_almuerzo`, `Hora_Salida_break2`, `Hora_Entrada_break2`, `Hora_Salida`) VALUES
-(1, '09:46:41', '09:46:49', '09:46:49', '09:46:51', '09:46:51', '09:46:52', '09:46:53', '09:46:54'),
-(2, '10:23:42', '10:23:44', '10:23:45', '10:23:46', '10:23:47', '10:23:47', '10:23:48', '10:23:43'),
-(3, '08:44:19', '08:44:24', '08:44:25', '08:44:32', '08:44:33', '08:44:34', '08:44:35', '08:44:46'),
-(4, NULL, NULL, NULL, NULL, NULL, '00:00:00', '00:00:00', NULL),
-(5, NULL, NULL, NULL, NULL, NULL, '00:00:00', '00:00:00', NULL);
-
---
--- Índices para tablas volcadas
---
-
---
 -- Indices de la tabla `administrador`
 --
 ALTER TABLE `administrador`
@@ -148,8 +116,7 @@ ALTER TABLE `administrador`
 --
 ALTER TABLE `empleado`
   ADD PRIMARY KEY (`empleado_id`),
-  ADD UNIQUE KEY `Correo_emp` (`Correo_emp`),
-  ADD KEY `Turno_id` (`Turno_id`);
+  ADD UNIQUE KEY `Correo_emp` (`Correo_emp`);
 
 --
 -- Indices de la tabla `historial_turnos`
@@ -163,11 +130,7 @@ ALTER TABLE `historial_turnos`
 ALTER TABLE `info_sesion`
   ADD UNIQUE KEY `empleado_id` (`empleado_id`);
 
---
--- Indices de la tabla `turno`
---
-ALTER TABLE `turno`
-  ADD PRIMARY KEY (`Turno_id`);
+
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
@@ -191,21 +154,13 @@ ALTER TABLE `empleado`
 ALTER TABLE `historial_turnos`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
---
--- AUTO_INCREMENT de la tabla `turno`
---
-ALTER TABLE `turno`
-  MODIFY `Turno_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Restricciones para tablas volcadas
 --
 
 --
--- Filtros para la tabla `empleado`
---
-ALTER TABLE `empleado`
-  ADD CONSTRAINT `empleado_ibfk_1` FOREIGN KEY (`Turno_id`) REFERENCES `turno` (`Turno_id`);
+-- Restricciones eliminadas para la tabla `empleado`
 
 --
 -- Filtros para la tabla `info_sesion`
