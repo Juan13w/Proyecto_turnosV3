@@ -16,13 +16,33 @@ export async function POST(request: NextRequest) {
       SELECT * FROM administrador WHERE Correo = ${email}
     `
 
+    console.log('DEBUG - Resultado de consulta admin:', {
+      emailBuscado: email,
+      adminEncontrado: admin.length > 0,
+      adminData: admin[0] || 'No encontrado'
+    });
+
     if (admin.length > 0) {
       // Es administrador, exige contraseña
       if (!password) {
         return NextResponse.json({ error: "Contraseña requerida para administradores" }, { status: 400 })
       }
+      
+      // Obtener la contraseña del campo correcto
+      const passwordDB = admin[0].clave;
+      
+      // Debug: mostrar valores para diagnóstico
+      console.log('DEBUG - Validación de administrador:', {
+        email: email,
+        passwordRecibida: `"${password}"`,
+        passwordDB: `"${passwordDB}"`,
+        sonIguales: passwordDB === password,
+        longitudRecibida: password.length,
+        longitudDB: passwordDB ? passwordDB.length : 'NULL'
+      });
+      
       // Validar contraseña (debe estar hasheada en producción)
-      if (admin[0].Clave !== password) {
+      if (passwordDB !== password) {
         return NextResponse.json({ error: "Contraseña de administrador incorrecta" }, { status: 401 })
       }
       // Login exitoso de admin
